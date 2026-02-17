@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Message for You 💖</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mitr:wght@300;500&display=swap');
+
+        body {
+            font-family: 'Mitr', sans-serif;
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* เอฟเฟกต์หัวใจลอยพื้นหลัง */
+        .heart-bg {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            z-index: 10;
+            border: 5px solid #fff;
+            max-width: 300px;
+        }
+
+        h2 { color: #ff4d6d; margin-bottom: 20px; font-weight: 500; }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            border: 2px solid #ffb3c1;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 1.2rem;
+            outline: none;
+            color: #ff4d6d;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: #ff4d6d; box-shadow: 0 0 10px rgba(255, 77, 109, 0.2); }
+
+        button {
+            margin-top: 20px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        button:hover { background: #ff758f; transform: scale(1.05); }
+
+        #secret-message {
+            display: none;
+            margin-top: 30px;
+            font-size: 1.8rem;
+            color: #c9184a;
+            font-weight: bold;
+            animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>รหัสลับคืออะไรน้า? ✨</h2>
+    <input type="password" id="passcode" placeholder="••••••" maxlength="6">
+    <br>
+    <button onclick="unlock()">OPEN ❤️</button>
+    <div id="secret-message">🌹 I LOVE YOU 🌹</div>
+</div>
+
+<script>
+    // สร้างหัวใจลอยๆ ในพื้นหลัง
+    function createHearts() {
+        const heartIcons = ['❤️', '💖', '✨', '🌸', '☁️'];
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 6000);
+            }, i * 300);
+        }
+    }
+    createHearts();
+    setInterval(createHearts, 6000);
+
+    function unlock() {
+        const code = document.getElementById('passcode').value;
+        const msg = document.getElementById('secret-message');
+
+        if (code === '042550') {
+            msg.style.display = 'block';
+            
+            // เอฟเฟกต์พลุ
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff4d6d', '#ffb3c1', '#ffffff']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff4d6d', '#ffb3c1', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+        } else {
+            alert('รหัสไม่ถูก ลองใหม่อีกทีนะคนดี 🥺');
+        }
+    }
+</script>
+
+</body>
+</html>
